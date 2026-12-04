@@ -2,211 +2,387 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JUANKA VIP STORE — Productos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JUANKA VIP STORE — Potencia tu Free Fire</title>
+<meta name="description" content="Los mejores APKMODs, Cheats y herramientas para Free Fire en Android e iOS. Entrega inmediata y soporte real.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* ── RESET & VARIABLES ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   :root {
     --rojo:    #E8152A;
     --rojo-d:  #b50f1f;
-    --negro:   #0F0F0F;
-    --negro-m: #1A1A1A;
-    --negro-s: #272727;
-    --gris:    #6B6B6B;
-    --gris-l:  #A0A0A0;
+    --negro:   #0a0a0a;
+    --negro-m: #141414;
+    --negro-s: #1f1f1f;
+    --gris:    #888888;
+    --gris-l:  #b3b3b3;
     --celeste: #52B8D8;
-    --blanco:  #F2F2F2;
+    --verde:   #25D366;
+    --morado:  #7B1FA2;
+    --amarillo:#FFC107;
+    --blanco:  #ffffff;
+    --fuente-titulo: 'Bebas Neue', sans-serif;
+    --fuente-texto: 'Inter', sans-serif;
   }
 
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fuente-texto);
     background: var(--negro);
     color: var(--blanco);
     overflow-x: hidden;
-    min-height: 100vh;
-    padding: 40px 5%;
+    line-height: 1.4;
   }
 
-  /* ── NAV ── */
+  /* ── NAVEGACIÓN (Móvil optimizado) ── */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center;
-    padding: 0 5%;
-    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4%;
+    height: 60px;
     background: rgba(10,10,10,0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid #222;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
   }
   .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.45rem;
-    letter-spacing: 2px;
-    color: var(--blanco);
+    font-family: var(--fuente-titulo);
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
   }
   .nav-logo span { color: var(--rojo); }
-
-  /* ── WHATSAPP BANNER ── */
-  .wa-banner {
-    max-width: 1200px;
-    margin: 84px auto 1.5rem;
-    background: var(--negro-m);
-    border: 1px solid #2a2a2a;
-    border-left: 3px solid var(--rojo);
-    border-radius: 8px;
+  .nav-cta {
+    background: rgba(37, 211, 102, 0.1);
+    color: var(--verde);
+    border: 1px solid var(--verde);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: .9rem 1.4rem;
-    text-decoration: none;
-    color: var(--blanco);
-    transition: border-color .2s, background .2s;
+    gap: 5px;
   }
-  .wa-banner:hover {
-    background: #202020;
-    border-color: #3a3a3a;
-    border-left-color: var(--rojo-d);
+
+  /* ── HERO SECTION ── */
+  .hero {
+    padding: 90px 5% 40px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, rgba(232, 21, 42, 0.15) 0%, var(--negro) 70%);
   }
-  .wa-icon { font-size: 1.6rem; flex-shrink: 0; }
-  .wa-text { flex: 1; }
-  .wa-text strong {
-    display: block;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.05rem;
-    letter-spacing: 1.5px;
-    color: var(--blanco);
+  .hero h1 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
   }
-  .wa-text span { font-size: .75rem; color: var(--gris-l); }
-  .wa-cta {
+  .hero h1 span { color: var(--rojo); }
+  .hero p {
+    color: var(--gris-l);
+    font-size: 0.95rem;
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+  }
+  .hero-btn {
+    display: inline-block;
     background: var(--rojo);
     color: #fff;
-    font-weight: 700;
-    font-size: .78rem;
-    letter-spacing: .5px;
-    padding: .5rem 1rem;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: background .2s;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(232, 21, 42, 0.3);
+    width: 90%;
+    max-width: 300px;
   }
-  .wa-banner:hover .wa-cta { background: var(--rojo-d); }
 
-  /* ── PRODUCTS GRID ── */
+  /* ── FRANJA DE CONFIANZA (Scroll horizontal en móvil) ── */
+  .trust-strip {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1.2rem;
+    padding: 1rem 5%;
+    background: var(--negro-m);
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    font-size: 0.8rem;
+    color: var(--gris-l);
+    font-weight: 600;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .trust-strip::-webkit-scrollbar { display: none; }
+  .trust-item { display: flex; align-items: center; gap: 0.4rem; }
+  .trust-item span { font-size: 1.1rem; }
+
+  /* ── BANNER WHATSAPP ── */
+  .wa-banner-container { margin: 1.5rem 4%; }
+  .wa-banner {
+    background: linear-gradient(90deg, var(--negro-m) 0%, #1f1f1f 100%);
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid var(--verde);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--blanco);
+  }
+  .wa-text strong { display: block; font-family: var(--fuente-titulo); font-size: 1.2rem; letter-spacing: 1px; }
+  .wa-text span { font-size: 0.8rem; color: var(--gris-l); }
+  .wa-cta { 
+    background: var(--verde); 
+    color: #fff; 
+    font-weight: 800; 
+    font-size: 0.85rem; 
+    padding: 0.6rem 1rem; 
+    border-radius: 4px; 
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ── TÍTULOS DE SECCIÓN ── */
+  .section-title {
+    text-align: center;
+    font-family: var(--fuente-titulo);
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .section-title span { color: var(--rojo); }
+
+  /* ── GRID DE PRODUCTOS (1 columna en móvil) ── */
   .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: 1fr;
     gap: 1.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
+    margin: 0 auto 3rem;
+    padding: 0 4%;
   }
 
   .card {
     background: var(--negro-m);
     border: 1px solid #2a2a2a;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform .2s, border-color .2s;
     position: relative;
   }
-  .card:hover { transform: translateY(-4px); border-color: #444; }
+
+  /* Efecto especial para el producto Premium */
+  .card.premium {
+    border-color: rgba(37, 211, 102, 0.5);
+    background: linear-gradient(180deg, var(--negro-m) 0%, rgba(37, 211, 102, 0.05) 100%);
+  }
 
   .card-badge {
-    position: absolute; top: 12px; left: 12px;
-    background: var(--rojo);
-    color: #fff;
-    font-size: .7rem; font-weight: 700;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    padding: .25rem .6rem;
-    border-radius: 3px;
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(4px);
+    color: var(--blanco);
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
   }
+  .card-badge.premium-tag { background: var(--rojo); }
+  .card-badge.root-tag { background: var(--morado); }
+  .card-badge.new-tag { background: var(--amarillo); color: #000; }
 
   .card-img {
-    height: 160px;
+    height: 180px;
     background: var(--negro-s);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 4rem;
+    position: relative;
+    width: 100%;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
   }
 
-  .card-body { padding: 1.2rem; flex: 1; }
+  .card-body { padding: 1.2rem; display: flex; flex-direction: column; }
+  
   .card-cat {
-    font-size: .72rem; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.7rem; font-weight: 800;
     letter-spacing: 1px; text-transform: uppercase;
     color: var(--celeste);
-    margin-bottom: .4rem;
+    margin-bottom: 0.3rem;
   }
+  .badge-safe {
+    background: rgba(37, 211, 102, 0.15);
+    color: var(--verde);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+  }
+
   .card-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.5rem;
+    font-family: var(--fuente-titulo);
+    font-size: 1.7rem;
     letter-spacing: 1px;
     line-height: 1.1;
-    margin-bottom: .6rem;
+    margin-bottom: 0.3rem;
   }
-  .card-rating { font-size: .8rem; color: var(--gris-l); margin-bottom: .8rem; }
-  .stars { color: #f5c518; }
+  .card-desc {
+    font-size: 0.8rem;
+    color: var(--gris-l);
+    margin-bottom: 1rem;
+  }
+  .highlight-desc { color: #ffeb3b; font-weight: 700; }
 
+  /* ── PRECIOS (Formato Lista para móvil) ── */
   .price-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .45rem;
-    margin-top: .2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
   }
-  .price-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+  
   .price-pill {
     background: var(--negro-s);
     border: 1px solid #333;
-    border-radius: 5px;
-    padding: .45rem .3rem .5rem;
-    text-align: center;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
     display: flex;
-    flex-direction: column;
-    gap: .35rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
+  
   .price-pill .dias {
-    display: block;
-    font-size: .65rem;
-    font-weight: 600;
-    letter-spacing: .8px;
+    font-size: 0.8rem;
+    font-weight: 700;
     text-transform: uppercase;
     color: var(--gris-l);
+    flex: 1;
   }
+  
   .price-pill .monto {
-    display: block;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.15rem;
-    letter-spacing: .5px;
+    font-family: var(--fuente-titulo);
+    font-size: 1.3rem;
     color: var(--blanco);
-    line-height: 1;
+    min-width: 60px;
+    text-align: right;
   }
+  
   .btn-comprar {
     background: var(--rojo);
     color: #fff;
     border: none;
-    border-radius: 3px;
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .4px;
-    padding: .3rem .2rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 0.6rem 1rem;
     cursor: pointer;
-    transition: background .15s;
-    width: 100%;
+    text-transform: uppercase;
+    flex-shrink: 0;
   }
-  .btn-comprar:hover { background: var(--rojo-d); }
+  .btn-comprar:active { background: var(--rojo-d); }
 
+  /* ── CÓMO COMPRAR ── */
+  .how-to-buy {
+    margin: 0 auto 3rem;
+    padding: 0 4%;
+    text-align: center;
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .step {
+    background: var(--negro-m);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #222;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 15px;
+  }
+  .step-num {
+    font-family: var(--fuente-titulo);
+    font-size: 2.5rem;
+    color: var(--rojo);
+    line-height: 1;
+  }
+  .step-text h3 { font-size: 1rem; margin-bottom: 0.2rem; }
+  .step-text p { font-size: 0.8rem; color: var(--gris-l); }
 
+  /* ── BOTÓN FLOTANTE WHATSAPP (Optimizado para dedo) ── */
+  .float-wa {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--verde);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    text-decoration: none;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
 
   /* ── FOOTER ── */
   footer {
     text-align: center;
     padding: 2rem 5%;
-    margin-top: 3rem;
     border-top: 1px solid #222;
     color: var(--gris);
-    font-size: .78rem;
+    font-size: 0.8rem;
+    background: var(--negro-m);
+    padding-bottom: 90px; /* Espacio para el botón flotante */
+  }
+  footer a { color: var(--rojo); text-decoration: none; font-weight: 600; }
+
+  /* ══════════════════════════════════════════
+     ESCRITORIO (Ajustes para pantallas grandes) 
+     ══════════════════════════════════════════ */
+  @media (min-width: 768px) {
+    .product-grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      padding: 0 5%;
+    }
+    .hero { padding: 140px 5% 60px; }
+    .hero p { max-width: 600px; font-size: 1.1rem; }
+    .trust-strip { justify-content: center; }
+    .wa-banner { flex-direction: row; align-items: center; justify-content: space-between; }
+    .wa-cta { width: auto; }
+    
+    /* En escritorio, los precios vuelven a estar en columnas */
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .price-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+    .price-grid.one-col { grid-template-columns: 1fr; }
+    
+    .price-pill { flex-direction: column; gap: 0.3rem; padding: 0.8rem 0.4rem; }
+    .price-pill .monto { text-align: center; min-width: auto; }
+    .btn-comprar { width: 100%; }
+    
+    .steps { flex-direction: row; }
+    .step { flex-direction: column; text-align: center; flex: 1; }
+    .step-num { margin-bottom: 0.5rem; }
   }
 </style>
 </head>
@@ -214,29 +390,48 @@
 
 <nav>
   <div class="nav-logo">JUANK <span>VIP</span> STORE</div>
+  <a href="https://wa.me/595972934594" target="_blank" class="nav-cta">
+    <span>💬</span> Soporte
+  </a>
 </nav>
 
-<!-- WhatsApp Channel Banner -->
-<a class="wa-banner" href="https://whatsapp.com/channel/0029Vb7lsboFSAt1LySvba27" target="_blank" rel="noopener">
-  <div class="wa-icon">💬</div>
-  <div class="wa-text">
-    <strong>CANAL DE WHATSAPP — JUANK STORE GAMING 🇵🇾</strong>
-    <span>Ofertas, novedades y soporte directo</span>
-  </div>
-  <div class="wa-cta">SEGUIR CANAL</div>
-</a>
+<header class="hero">
+  <h1>DOMINA FREE FIRE.<br><span>ANDROID & iOS.</span></h1>
+  <p>Los mejores APKMODs, Cheats y herramientas del mercado. Entrega inmediata y soporte real.</p>
+  <a href="#productos" class="hero-btn">VER CATÁLOGO</a>
+</header>
 
-<div class="product-grid">
+<div class="trust-strip">
+  <div class="trust-item"><span>⚡</span> Entrega en < 10 min</div>
+  <div class="trust-item"><span>🛡️</span> Cuentas Seguras</div>
+  <div class="trust-item"><span>💬</span> Soporte 24/7</div>
+  <div class="trust-item"><span>✅</span> +500 Clientes</div>
+</div>
 
+<div class="wa-banner-container">
+  <a class="wa-banner" href="https://whatsapp.com/channel/0029Vb7lsboFSAt1LySvba27" target="_blank" rel="noopener">
+    <div class="wa-text">
+      <strong>CANAL DE WHATSAPP 🇵🇾</strong>
+      <span>Ofertas, novedades y soporte directo</span>
+    </div>
+    <div class="wa-cta">SEGUIR CANAL</div>
+  </a>
+</div>
+
+<h2 class="section-title" id="productos">NUESTROS <span>PRODUCTOS</span></h2>
+
+<main class="product-grid">
+
+  <!-- FOTO 1: CUBAN -->
   <div class="card">
     <div class="card-badge">ANDROID</div>
-    <div class="card-img" style="padding:0;">
-      <img src="hqdefault.jpg" alt="Cuban APKMOD" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="card-img">
+      <img src="foto-1.jpg" alt="Cuban APKMOD" loading="lazy">
     </div>
     <div class="card-body">
       <div class="card-cat">Android sin root</div>
       <div class="card-name">CUBAN APKMOD</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire</div>
+      <div class="card-desc">El mod más popular y estable para Free Fire.</div>
       <div class="price-grid">
         <div class="price-pill">
           <span class="dias">7 días</span>
@@ -257,15 +452,49 @@
     </div>
   </div>
 
+  <!-- FOTO 2: HOLO VIP 3.0 (PREMIUM) -->
+  <div class="card premium">
+    <div class="card-badge premium-tag">PREMIUM</div>
+    <div class="card-img">
+      <img src="foto-2.jpg" alt="Holo VIP 3.0" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-cat">
+        <span>Acceso Privado</span>
+        <span class="badge-safe">✅ SIN BAN</span>
+      </div>
+      <div class="card-name">HOLO VIP 3.0</div>
+      <div class="card-desc highlight-desc">Único producto full para cuenta principal. 100% seguro.</div>
+      <div class="price-grid">
+        <div class="price-pill">
+          <span class="dias">7 días</span>
+          <span class="monto">50mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="price-pill">
+          <span class="dias">15 días</span>
+          <span class="monto">80mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="price-pill">
+          <span class="dias">30 días</span>
+          <span class="monto">120mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOTO 3: DRIP CLIENT -->
   <div class="card">
     <div class="card-badge">ANDROID</div>
-    <div class="card-img" style="padding:0;">
-      <img src="IMG-20260705-WA0017.jpg" alt="Drip Client Mobile" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="card-img">
+      <img src="foto-3.jpg" alt="Drip Client Mobile" loading="lazy">
     </div>
     <div class="card-body">
       <div class="card-cat">Android sin root</div>
       <div class="card-name">DRIP CLIENT MOBILE</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire</div>
+      <div class="card-desc">Rendimiento extremo y funciones exclusivas.</div>
       <div class="price-grid">
         <div class="price-pill">
           <span class="dias">7 días</span>
@@ -286,15 +515,16 @@
     </div>
   </div>
 
+  <!-- FOTO 4: MONITE IOS -->
   <div class="card">
     <div class="card-badge">iOS</div>
-    <div class="card-img" style="padding:0;">
-      <img src="maxresdefault.jpg" alt="Monite Cheats iOS" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="card-img">
+      <img src="foto-4.jpg" alt="Monite Cheats iOS" loading="lazy">
     </div>
     <div class="card-body">
       <div class="card-cat">iPhone</div>
       <div class="card-name">MONITE CHEATS iOS</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire</div>
+      <div class="card-desc">El mejor cheat para dispositivos iOS.</div>
       <div class="price-grid two-col">
         <div class="price-pill">
           <span class="dias">7 días</span>
@@ -310,41 +540,17 @@
     </div>
   </div>
 
+  <!-- FOTO 5: CERTIFICADO GBOX -->
   <div class="card">
     <div class="card-badge">iOS</div>
-    <div class="card-img" style="padding:0;">
-      <img src="panel-fluorite-thumbnail.jpg" alt="Fluorite iOS" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="card-body">
-      <div class="card-cat">iPhone</div>
-      <div class="card-name">FLUORITE iOS</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire</div>
-      <div class="price-grid two-col">
-        <div class="price-pill">
-          <span class="dias">7 días</span>
-          <span class="monto">100mil</span>
-          <button class="btn-comprar">Comprar</button>
-        </div>
-        <div class="price-pill">
-          <span class="dias">30 días</span>
-          <span class="monto">180mil</span>
-          <button class="btn-comprar">Comprar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <div class="card">
-    <div class="card-badge">iOS</div>
-    <div class="card-img" style="padding:0;">
-      <img src="gbox-ios.jpeg" alt="Certificado Gbox" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="card-img">
+      <img src="foto-5.jpg" alt="Certificado Gbox" loading="lazy">
     </div>
     <div class="card-body">
       <div class="card-cat">iPhone ✅ Certificado</div>
       <div class="card-name">CERTIFICADO GBOX</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire / iOS</div>
-      <div class="price-grid" style="grid-template-columns:1fr;">
+      <div class="card-desc">Certificado oficial para instalar apps de terceros.</div>
+      <div class="price-grid one-col">
         <div class="price-pill">
           <span class="dias">1 año</span>
           <span class="monto">100mil</span>
@@ -354,15 +560,16 @@
     </div>
   </div>
 
+  <!-- FOTO 6: HG CHEATS -->
   <div class="card">
     <div class="card-badge">ANDROID</div>
-    <div class="card-img" style="padding:0;">
-      <img src="9258.jpg" alt="HG Cheats" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="card-img">
+      <img src="foto-6.jpg" alt="HG Cheats" loading="lazy">
     </div>
     <div class="card-body">
       <div class="card-cat">Android — Mod Menu</div>
       <div class="card-name">HG-CHEATS APKMOD</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire</div>
+      <div class="card-desc">Mod menu completo y fácil de usar.</div>
       <div class="price-grid two-col">
         <div class="price-pill">
           <span class="dias">10 días</span>
@@ -378,17 +585,17 @@
     </div>
   </div>
 
-  <!-- DRIP WIRE ANDROID -->
+  <!-- FOTO 7: DRIP WIRE ANDROID -->
   <div class="card">
     <div class="card-badge">ANDROID</div>
-    <div class="card-img" style="padding:0;">
-      <img src="drip-wire.jpg" alt="Drip Wire Android" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="card-img">
+      <img src="foto-7.jpg" alt="Drip Wire Android" loading="lazy">
     </div>
     <div class="card-body">
       <div class="card-cat">Android sin root</div>
       <div class="card-name">DRIP WIRE ANDROID</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire</div>
-      <div class="price-grid" style="grid-template-columns:1fr;">
+      <div class="card-desc">Estabilidad y potencia para tus partidas.</div>
+      <div class="price-grid one-col">
         <div class="price-pill">
           <span class="dias">7 días</span>
           <span class="monto">50mil</span>
@@ -398,16 +605,16 @@
     </div>
   </div>
 
-  <!-- ANGRY MOD ROOT + KARNEL -->
+  <!-- FOTO 8: ANGRY MOD ROOT -->
   <div class="card">
-    <div class="card-badge">ROOT</div>
-    <div class="card-img" style="padding:0;">
-      <img src="angry-root.jpg" alt="Angry Mod Root + Karnel" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="card-badge root-tag">ROOT</div>
+    <div class="card-img">
+      <img src="foto-8.jpg" alt="Angry Mod Root + Karnel" loading="lazy">
     </div>
     <div class="card-body">
       <div class="card-cat">Android — Root + Kernel</div>
       <div class="card-name">ANGRY MOD ROOT + KARNEL</div>
-      <div class="card-rating"><span class="stars">★★★★★</span> Free Fire</div>
+      <div class="card-desc">Máximo rendimiento para usuarios avanzados.</div>
       <div class="price-grid two-col">
         <div class="price-pill">
           <span class="dias">7 días</span>
@@ -423,23 +630,123 @@
     </div>
   </div>
 
+  <!-- FOTO 9: ZYTRON PRO ROOT -->
+  <div class="card">
+    <div class="card-badge root-tag">ROOT</div>
+    <div class="card-img">
+      <img src="foto-9.jpg" alt="Zytron Pro Root" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Android — Root</div>
+      <div class="card-name">ZYTRON PRO ROOT</div>
+      <div class="card-desc">Potencia y estabilidad extrema para usuarios con Root.</div>
+      <div class="price-grid">
+        <div class="price-pill">
+          <span class="dias">7 días</span>
+          <span class="monto">50mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="price-pill">
+          <span class="dias">15 días</span>
+          <span class="monto">80mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="price-pill">
+          <span class="dias">30 días</span>
+          <span class="monto">120mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOTO 10: DOLPIN KERNEL ROOT (NUEVO) -->
+  <div class="card">
+    <div class="card-badge new-tag">NUEVO</div>
+    <div class="card-img">
+      <img src="foto-10.jpg" alt="Dolpin Kernel Root" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Android — Root</div>
+      <div class="card-name">DOLPIN KERNEL ROOT</div>
+      <div class="card-desc">El nuevo estándar en optimización y ventaja competitiva.</div>
+      <div class="price-grid">
+        <div class="price-pill">
+          <span class="dias">7 días</span>
+          <span class="monto">70mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="price-pill">
+          <span class="dias">15 días</span>
+          <span class="monto">100mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="price-pill">
+          <span class="dias">30 días</span>
+          <span class="monto">150mil</span>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="how-to-buy">
+  <h2 class="section-title">¿CÓMO <span>COMPRAR</span>?</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-text">
+        <h3>Elige tu Producto</h3>
+        <p>Selecciona el mod o cheat que quieras y el tiempo.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-text">
+        <h3>Paga por WhatsApp</h3>
+        <p>Te pasamos los datos de pago de forma segura.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-text">
+        <h3>Recibe tu Acceso</h3>
+        <p>En <10 min recibes tu key e instrucciones.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
-<footer>© 2026 Juank VIP Store. Todos los derechos reservados. &nbsp;|&nbsp; 🇵🇾 Paraguay</footer>
+<footer>
+  <p>© 2026 Juank VIP Store.</p>
+  <p style="margin-top: 0.5rem;">Soporte: <a href="https://wa.me/595972934594" target="_blank">+595 972 934594</a></p>
+</footer>
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a href="https://wa.me/595972934594" target="_blank" class="float-wa" title="Contactar por WhatsApp">
+  💬
+</a>
 
 <script>
   document.querySelectorAll('.btn-comprar').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var pill     = this.closest('.price-pill');
-      var producto = this.closest('.card').querySelector('.card-name').textContent.trim();
+      var card     = this.closest('.card');
+      var producto = card.querySelector('.card-name').textContent.trim();
       var dias     = pill.querySelector('.dias').textContent.trim();
       var precio   = pill.querySelector('.monto').textContent.trim();
-      var mensaje  = 'Hola! Quiero ' + producto + ' de ' + dias + ' por ' + precio + ' 🎮';
+      
+      var mensaje  = '¡Hola Juank! 🎮 Quiero comprar:\n\n' +
+                     '📦 *' + producto + '*\n' +
+                     '⏳ *Duración:* ' + dias + '\n' +
+                     '💵 *Precio:* ' + precio + '\n\n' +
+                     '¿Me pasas los datos de pago?';
+                     
       window.open('https://wa.me/595972934594?text=' + encodeURIComponent(mensaje), '_blank');
     });
   });
-
-
 </script>
 </body>
 </html>
